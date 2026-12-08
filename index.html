@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0033a0">
 <title>Boolingo Bonanza – Branch Tracker</title>
 <style>
 :root{--bg:#eef2fa;--sf:#fff;--tx:#14213d;--mu:#5d6b88;--ac:#0033a0;--ac2:#e6edff;--bd:#d9e1f2;--dg:#c0392b;--gold:#c9a227;--pb:#0033a0;--sh:0 8px 24px rgba(0,40,130,.09)}
@@ -285,4 +287,6 @@ function plan(){$('ptab').innerHTML='<table><tr><th>Month</th><th>Agenda / proje
 function dlPlan(f){download(table('Projects of the year','Agenda, aims and targets',['Month','Agenda / project','Aim','Target'],MN.map((m,i)=>[m,S.p[i].a,S.p[i].m,S.p[i].t]),[2,3,3,2.2]),'projects-of-the-year',f)}
 function draw(){const T=B.reduce((a,b)=>a+tot(b),0);const pc=S.budget?T/S.budget*100:0;$('sumc').innerHTML='<div class="mu">Budget '+S.cyc+' · Total subscribed</div><div class="big">'+N(T)+'</div><div class="pb"><i style="width:'+Math.min(100,pc)+'%"></i></div><div class="mu">'+pc.toFixed(2)+'% of '+N(S.budget)+' budget</div><div class="mu" style="margin-top:6px">Balance remaining, all branches: <b>'+N(B.reduce((a,b)=>a+bal(b,'9999'),0))+'</b></div>'+(B.every(b=>+S.open[b]>0&&bal(b,'9999')<=0)?'<div style="margin-top:12px;padding:12px;border-radius:12px;background:rgba(31,157,87,.18);font-weight:600">✔ All branches have paid in full.<br><button class="p" style="margin-top:8px" onclick="openNew()">Start new budget</button></div>':'');B.forEach(b=>{const e=$('b_'+b);if(e){e.textContent=N(bal(b,'9999'));const g=+S.open[b],q=g?tot(b)/g*100:0;$('tp_'+b).style.width=Math.min(100,q)+'%';$('tt_'+b).textContent=g?'Subscribed '+N(tot(b))+' of '+N(g)+' · '+q.toFixed(1)+'% paid':'Set this branch opening balance in Progress';const fl=g>0&&bal(b,'9999')<=0;if(fl)$('tt_'+b).textContent='Fully paid: '+N(tot(b))+' of '+N(g);$('pf_'+b).style.display=fl?'inline-block':'none';$('cd_'+b).classList.toggle('paidc',fl);$('tp_'+b).style.background=fl?'#1f9d57':''}});if(sec===1)prog();if(sec===2)reports()}
 if(/; wv\)|FBAN|FBAV|Instagram|WhatsApp|Snapchat|MicroMessenger|Line\//.test(navigator.userAgent))$('wv').style.display='block';if(S.pin)$('lk').style.display='flex';$('day').value=today;cards();plan();show(0);
-</script></body></html>
+</script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(err=>console.warn('Service worker registration failed:',err)));}</script>
+</body></html>
